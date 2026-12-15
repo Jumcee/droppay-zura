@@ -31,3 +31,15 @@ The saved sender record excludes the payment preimage. The saved receiver record
 These files are testnet evidence, not proof of production readiness.
 
 7. 07-balance-reconciliation.md: Pre-payment versus post-payment balance analysis and verification correction.
+
+## Second payment evidence
+
+8. 08-node1-before-second-payment.json: Node 1 channel before the second payment.
+9. 09-node2-before-second-payment.json: Node 2 channel before the second payment.
+10. 10-node1-after-second-payment.json: Node 1 channel after the second payment.
+11. 11-node2-after-second-payment.json: Node 2 channel after the second payment.
+12. 12-second-sender-payment.json: Sender-side result, with preimage removed.
+13. 13-second-receiver-invoice.json: Receiver-side result, with invoice address and signature removed.
+14. 14-second-payment-reconciliation.md: Second payment and channel balance analysis.
+
+The second independent payment test is documented in 14-second-payment-reconciliation.md.

@@ -178,3 +178,43 @@ See its README for the file descriptions, test results and evidence limitations.
 ### Post-payment balance reconciliation
 See `docs/evidence/fiber-testnet/07-balance-reconciliation.md`.
 The post-payment balances reflect the 1 CKB transfer and reported 0.002001 CKB fee. The earlier static-balance verification failures were due to checking pre-payment values against post-payment snapshots.
+
+## 2026-12-16: Second successful Fiber testnet payment
+
+### Objective
+Repeat the real sender-to-receiver payment using a fresh invoice, as required by the Fiber payment proof workstream.
+
+### Test configuration
+- Network: CKB testnet.
+- Fiber version: 0.10.1.
+- Sender: Node 1, RPC localhost:8227.
+- Receiver: Node 2, RPC localhost:8237.
+- Invoice amount: 1 CKB.
+- Invoice currency: Fibt.
+- Invoice expiry: 3600 seconds.
+- New payment hash: 0xcd053ad7f35b299a72681716caef5d7981e707dbeb7c3e110851f2a3638a0db9.
+
+### Result
+- Sender get_payment: Success.
+- Receiver get_invoice: Paid.
+- Payment hashes matched.
+- Reported fee: 200100 shannons (0.002001 CKB).
+- Both channels remained ChannelReady and enabled.
+- Both channel capacities remained 550 CKB.
+
+### Balance evidence
+Node 1 local balance changed from 398.997999 to 397.995998 CKB.
+Node 2 local balance changed from 401 to 402 CKB.
+The corresponding remote balance changes were also captured.
+
+All seven payment verification checks passed.
+
+See docs/evidence/fiber-testnet/14-second-payment-reconciliation.md and evidence files 08 through 13.
+
+### Result and limitations
+PASS: A second independent 1 CKB testnet payment completed and was confirmed by both nodes.
+
+The exact hop-by-hop route was not independently recorded. No claim of production reliability is made.
+
+### Next action
+Define and agree the Fiber-to-backend integration contract before implementing the application integration.
