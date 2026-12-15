@@ -1,0 +1,12 @@
+{
+  "jsonrpc": "2.0",
+  "id": 33,
+  "result": {
+    "peers": [
+      {
+        "pubkey": "0291a6576bd5a94bd74b27080a48340875338fff9f6d6361fe6b8db8d0d1912fcc",
+        "address": "/ip4/18.163.221.211/tcp/8119/p2p/QmbKyzq9qUmymW2Gi8Zq7kKVpPiNA1XUJ6uMvsUC4F3p89"
+      }
+    ]
+  }
+}

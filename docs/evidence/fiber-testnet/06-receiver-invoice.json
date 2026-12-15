@@ -1,0 +1,29 @@
+{
+  "jsonrpc": "2.0",
+  "id": 36,
+  "result": {
+    "invoice": {
+      "currency": "Fibt",
+      "amount": "0x5f5e100",
+      "data": {
+        "timestamp": "0x1a27970f2ae",
+        "payment_hash": "0xae80d1f1d526305a4cb35625d43b292c30bc5aeb7a1e4def4339da364fe18f57",
+        "attrs": [
+          {
+            "description": "DropPay testnet payment"
+          },
+          {
+            "expiry_time": "0xe10"
+          },
+          {
+            "final_htlc_minimum_expiry_delta": "0x927c00"
+          },
+          {
+            "payee_public_key": "03bf817ed13e28ba7d553c3bfc8218dde2af573677b8001779cb2a8540592c89b3"
+          }
+        ]
+      }
+    },
+    "status": "Paid"
+  }
+}

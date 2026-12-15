@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 35,
+  "result": {
+    "payment_hash": "0xae80d1f1d526305a4cb35625d43b292c30bc5aeb7a1e4def4339da364fe18f57",
+    "status": "Success",
+    "created_at": "0x1a2797405ba",
+    "last_updated_at": "0x1a279744269",
+    "failed_error": null,
+    "fee": "0x30da4",
+    "custom_records": null
+  }
+}

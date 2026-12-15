@@ -1,0 +1,33 @@
+# DropPay Fiber Testnet Evidence
+
+Captured: 2026-12-15T12:44:37+01:00
+
+## Environment
+- Fiber version: 0.10.1
+- Network: CKB testnet
+- Node 1 RPC: localhost:8227
+- Node 2 RPC: localhost:8237
+
+## Evidence files
+1. 01-node1-relay-peer.json: Node 1 connection to public relay 1.
+2. 02-node1-channel.json: Node 1 channel state and balances.
+3. 03-node2-relay-peer.json: Node 2 connection to public relay 2.
+4. 04-node2-channel.json: Node 2 channel state and balances.
+5. 05-sender-payment.json: Sender-side payment result.
+6. 06-receiver-invoice.json: Receiver-side invoice result.
+
+## Payment test
+- Amount: 1 CKB (testnet)
+- Payment hash: 0xae80d1f1d526305a4cb35625d43b292c30bc5aeb7a1e4def4339da364fe18f57
+- Sender status: Success
+- Receiver status: Paid
+- Reported fee: 200100 shannons.
+
+## Evidence limitations
+The two nodes had ready channels to separate public relays, and both sides confirmed the payment. The exact hop-by-hop route was not independently captured.
+
+The saved sender record excludes the payment preimage. The saved receiver record excludes the full signed invoice string.
+
+These files are testnet evidence, not proof of production readiness.
+
+7. 07-balance-reconciliation.md: Pre-payment versus post-payment balance analysis and verification correction.

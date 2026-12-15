@@ -1,0 +1,180 @@
+# DropPay Engineering Log
+
+Purpose:
+Record important engineering decisions, evidence,
+problems, lessons and project contributions.
+
+## 2026-12-14: Initial Fiber Testnet Setup
+
+Owner: Blockchain / Fiber engineering
+
+Decision:
+Use the pinned Fiber v0.10.1 native Testnet installation.
+
+Reason:
+This is the documented Fiber release and provides
+the native node needed for server-side payment integration.
+
+Evidence:
+- Fiber installer completed.
+- CKB Testnet account created.
+- fnn-cli info responded successfully.
+- Fiber node version: 0.10.1.
+- Two network peers were connected.
+- No payment channels existed yet.
+
+What this proves:
+The initial Fiber installation and node RPC are working.
+
+What this does not prove:
+- Successful payment.
+- Open payment channel.
+- Receiver-side payment verification.
+- DropPay backend integration.
+
+Next action:
+Fund the Testnet account and prepare the second node.
+
+## Engineering Decisions
+
+- Use CKB Testnet for the first payment demonstration.
+- Defer RUSD and other assets until the CKB payment works.
+- Do not build a custom CKB contract before proving the
+  actual Fiber payment-to-download workflow.
+- Never commit private keys, passwords or RPC credentials.
+
+## 2026-12-14: First Testnet Account Funded
+
+Owner: Blockchain / Fiber engineering
+
+Evidence:
+- Public CKB Testnet RPC responded successfully.
+- get_tip_block_number returned a block height.
+- ckb-cli wallet get-capacity returned 10000.0 CKB.
+- Balance checked using the account's lock_arg.
+
+What this proves:
+The first Testnet CKB account is funded.
+
+What this does not prove:
+- A Fiber payment channel is open.
+- A payment has succeeded.
+- Receiver-side payment verification works.
+
+Next action:
+Prepare a separate second Fiber Testnet node and account.
+
+## 2026-12-14: Two Fiber Nodes Operational
+
+Owner: Blockchain / Fiber engineering
+
+Evidence:
+- Node 1 Fiber RPC responds on localhost:8227.
+- Node 2 Fiber RPC responds on localhost:8237.
+- Both nodes run Fiber v0.10.1.
+- Node 1 and Node 2 have different public keys.
+- Both report the same CKB Testnet chain hash.
+- Both configured public CKB RPC endpoints responded.
+- Both nodes report connected network peers.
+
+Important distinction:
+The connected peer counts do not prove that Node 1
+and Node 2 are directly connected to each other.
+
+Next architecture:
+Use the documented Fiber Testnet public relay topology
+with one public relay channel for each local node.
+
+Outstanding:
+- Verify Node 2 balance.
+- Confirm public relay discovery.
+- Open both payment channels.
+- Generate and pay a receiver invoice.
+- Independently verify payment at Node 2.
+
+## 2026-12-14: Both Testnet Accounts Funded
+
+Evidence:
+- Node 1 balance: 10000 CKB.
+- Node 2 balance: 10000 CKB.
+- Both balances verified using CKB Testnet RPC.
+
+## Public Relay Discovery
+
+Evidence:
+- Both local nodes discovered CkbaNode-1.
+- Both local nodes discovered CkbaNode-2.
+- Both public relays advertise Fiber v0.11.0-rc2.
+- Both public relays require CHANNEL_V2.
+- Local Fiber v0.10.1 nodes advertise CHANNEL_V2_OPTIONAL.
+
+Compatibility decision:
+Keep v0.10.1 for the initial test because official
+release notes state V2 wire compatibility with v0.10.x.
+
+Next action:
+Connect Node 1 to Relay 1 and Node 2 to Relay 2.
+Verify both connections before opening channels.
+
+## 2026-12-15: First successful Fiber testnet payment
+
+### Objective
+Prove that two independently running local Fiber nodes can complete a payment using funded Fiber channels.
+
+### Environment
+- Network: CKB testnet
+- Fiber version: 0.10.1
+- Node 1 RPC: 127.0.0.1:8227
+- Node 2 RPC: 127.0.0.1:8237
+
+### Channel setup
+- Node 1 connected to public relay 1.
+- Node 1 channel ID: 0x2e9a10dcbffff8cfed406dd24c9baaeff228ed375d86f90e0ef1795dcdf5588e
+- Node 1 reached ChannelReady.
+- Node 2 connected to public relay 2.
+- Node 2 channel ID: 0xb53d4e7ed5e1631ba1e22e8f0cd116bf6055554eceb9f652fdf9d7e6eb62531e
+- Node 2 reached ChannelReady.
+- Both channels showed 400 CKB local balance and 150 CKB remote balance.
+- Both channels were enabled and reported no failure detail.
+
+### Payment test
+- Receiver: Node 2.
+- Invoice method: new_invoice.
+- Currency: Fibt.
+- Amount: 1 CKB.
+- Description: DropPay testnet payment.
+- Sender: Node 1.
+- Payment method: send_payment.
+- Sender verification: get_payment returned Success and a payment preimage.
+- Receiver verification: get_invoice returned Paid.
+- Payment hash: 0xae80d1f1d526305a4cb35625d43b292c30bc5aeb7a1e4def4339da364fe18f57
+- Reported routing fee: 200100 shannons (0.002001 CKB).
+- No failure detail was reported.
+
+### Result
+PASS: A 1 CKB testnet Fiber payment completed between the two local nodes. Both sender-side and receiver-side RPC records independently confirmed success.
+
+### Evidence limitations
+The payment response did not provide an independently verified hop trace. The exact route taken through the network has not been recorded. This test does not establish production reliability or prove the DropPay storefront and download-delivery features.
+
+### Decisions
+- Stop spending time on basic channel setup for this initial payment demonstration.
+- Move to implementation of the actual DropPay storefront and backend.
+- Use receiver-side invoice/payment status verification as an input to the purchase-entitlement design.
+- Never grant a download solely because a payment request was created. Require verified successful payment and an idempotent purchase record.
+
+### Next actions
+1. Inspect the existing repository structure and scaffold.
+2. Select the backend implementation based on the current project files.
+3. Implement creator product publishing and invoice creation.
+4. Implement payment verification against the receiving Fiber node.
+5. Add replay-safe purchase records and protected downloads.
+6. Add buyer-facing checkout and creator-facing product management.
+
+### Evidence archive
+The captured RPC evidence is stored in `docs/evidence/fiber-testnet/`.
+See its README for the file descriptions, test results and evidence limitations.
+
+### Post-payment balance reconciliation
+See `docs/evidence/fiber-testnet/07-balance-reconciliation.md`.
+The post-payment balances reflect the 1 CKB transfer and reported 0.002001 CKB fee. The earlier static-balance verification failures were due to checking pre-payment values against post-payment snapshots.
