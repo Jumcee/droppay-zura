@@ -208,9 +208,18 @@ Created is not proof of payment.
 
 ### Receiver invoice states
 
-For regular invoices, the master brief identifies the normal Open-to-Paid lifecycle.
+For regular invoices, the normal lifecycle includes Open and Paid.
 
-Hold invoices can have an intermediate Received state. Received must not unlock a download.
+An unpaid invoice may also become Expired or Cancelled. Neither status
+authorises fulfilment.
+
+Hold invoices can have an intermediate Received state. Received must
+not unlock a download.
+
+For the current master-brief application states, a confirmed Cancelled
+invoice should be represented as FAILED with an internal reason of
+INVOICE_CANCELLED, unless both developers agree to add a separate
+CANCELLED application state. Do not silently change the agreed state model.
 
 The MVP uses regular invoices, not hold invoices.
 
@@ -292,6 +301,7 @@ The backend should distinguish at least:
 - INVOICE_NOT_FOUND
 - PAYMENT_PENDING
 - INVOICE_EXPIRED
+- INVOICE_CANCELLED
 - PAYMENT_AMOUNT_MISMATCH
 - PAYMENT_CURRENCY_MISMATCH
 - PAYMENT_PAYEE_MISMATCH
@@ -315,6 +325,7 @@ Both developers must jointly demonstrate:
 6. The correct private file becomes downloadable.
 7. An unpaid invoice cannot download.
 8. An expired invoice cannot download.
+9. A cancelled invoice cannot download.
 9. A failed payment cannot download.
 10. Incorrect amount is rejected.
 11. Incorrect currency/asset is rejected.

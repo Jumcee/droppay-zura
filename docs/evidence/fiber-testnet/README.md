@@ -43,3 +43,14 @@ These files are testnet evidence, not proof of production readiness.
 14. 14-second-payment-reconciliation.md: Second payment and channel balance analysis.
 
 The second independent payment test is documented in 14-second-payment-reconciliation.md.
+
+15. 15-expiry-test-invoice-status.json: Sanitized receiver-side response showing Expired.
+16. 16-expiry-test-reconciliation.md: Expiry test configuration, result and limitations.
+
+## Invoice cancellation test
+
+17. 17-cancellation-test-created.json: Sanitized invoice creation response.
+18. 18-cancellation-test-before.json: Initial receiver status, Open.
+19. 19-cancellation-test-result.json: Cancellation RPC response, Cancelled.
+20. 20-cancellation-test-after.json: Independent receiver confirmation, Cancelled.
+21. 21-cancellation-test-reconciliation.md: Complete cancellation test record.

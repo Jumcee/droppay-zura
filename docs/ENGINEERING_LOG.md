@@ -218,3 +218,34 @@ The exact hop-by-hop route was not independently recorded. No claim of productio
 
 ### Next action
 Define and agree the Fiber-to-backend integration contract before implementing the application integration.
+
+## 2026-12-16: Fiber invoice expiry test
+
+A 1 CKB Fibt invoice was created on Node 2 with a 60-second expiry. No payment was submitted. A subsequent get_invoice call returned Expired.
+
+PASS: Fiber's invoice expiry behaviour was confirmed.
+
+Evidence: docs/evidence/fiber-testnet/15-expiry-test-invoice-status.json and 16-expiry-test-reconciliation.md.
+
+Limitation: DropPay application-level download rejection remains to be implemented and tested.
+
+## 2026-12-16: Fiber invoice cancellation test
+
+Created a fresh 1 CKB Fibt invoice on Node 2 with a one-hour expiry.
+The initial get_invoice response returned Open.
+The cancel_invoice RPC returned Cancelled.
+A subsequent independent get_invoice request also returned Cancelled.
+
+PASS: Fiber invoice cancellation behaviour verified.
+
+No payment was submitted.
+
+Evidence:
+- docs/evidence/fiber-testnet/17-cancellation-test-created.json
+- docs/evidence/fiber-testnet/18-cancellation-test-before.json
+- docs/evidence/fiber-testnet/19-cancellation-test-result.json
+- docs/evidence/fiber-testnet/20-cancellation-test-after.json
+- docs/evidence/fiber-testnet/21-cancellation-test-reconciliation.md
+
+Limitation: DropPay backend rejection of cancelled purchases remains
+to be implemented and tested.

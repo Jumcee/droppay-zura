@@ -1,0 +1,29 @@
+{
+  "jsonrpc": "2.0",
+  "id": 54,
+  "result": {
+    "invoice": {
+      "currency": "Fibt",
+      "amount": "0x5f5e100",
+      "data": {
+        "timestamp": "0x1a27c0ec98a",
+        "payment_hash": "0x9e3ba6dd70d212815a918212fa0c6be14a3e31234e194d30cc436365b00623f7",
+        "attrs": [
+          {
+            "description": "DropPay cancellation test - do not pay"
+          },
+          {
+            "expiry_time": "0xe10"
+          },
+          {
+            "final_htlc_minimum_expiry_delta": "0x927c00"
+          },
+          {
+            "payee_public_key": "03bf817ed13e28ba7d553c3bfc8218dde2af573677b8001779cb2a8540592c89b3"
+          }
+        ]
+      }
+    },
+    "status": "Open"
+  }
+}
