@@ -1,0 +1,22 @@
+{
+  "name": "droppay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "fake-fiber": "node scripts/fake-fiber.mjs",
+    "test": "node tests/e2e.mjs"
+  },
+  "dependencies": {
+    "next": "^16.5.2",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
