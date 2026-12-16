@@ -84,3 +84,15 @@ currencies, payees, and exclusion of sensitive fields from its report.
 
 The harness does not yet implement purchase database association,
 idempotent fulfilment, download authorization, or production RPC security.
+
+## Live rejection of expired and cancelled invoices
+
+- `25-live-expired-invoice-rejected.json`: the verifier queried the existing
+  expired Node 2 invoice. It rejected the invoice because its receiver status
+  was `Expired`; payment hash, amount, currency, and payee matched.
+- `26-live-cancelled-invoice-rejected.json`: the verifier queried the existing
+  cancelled Node 2 invoice. It rejected the invoice because its receiver
+  status was `Cancelled`; the other four checks matched.
+
+These were read-only checks against previously created invoices. No new
+payment or invoice was created.

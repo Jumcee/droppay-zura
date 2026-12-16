@@ -287,3 +287,17 @@ This verifies receiver-side invoice checking. It does not yet verify
 purchase-to-invoice database association, replay prevention, idempotent
 fulfilment, private download authorization, or secure production RPC
 connectivity. Those remain integration requirements.
+
+## 2026-12-16: Live rejection tests for expired and cancelled invoices
+
+The receiver verifier was run against two existing Node 2 invoices.
+The expired invoice returned `Expired`, and the cancelled invoice returned
+`Cancelled`. Both were rejected by the verifier. In each case, the payment
+hash, amount, currency, and payee checks matched.
+
+Sanitized reports:
+- `docs/evidence/fiber-testnet/25-live-expired-invoice-rejected.json`
+- `docs/evidence/fiber-testnet/26-live-cancelled-invoice-rejected.json`
+
+These were read-only tests. No new invoice or payment was created.
+The eight offline regression tests were rerun after the live checks.
