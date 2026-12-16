@@ -249,3 +249,16 @@ Evidence:
 
 Limitation: DropPay backend rejection of cancelled purchases remains
 to be implemented and tested.
+
+## 2026-12-16: Fiber invoice parsing verified
+
+Node 1 successfully called `parse_invoice` on the second 1 CKB `Fibt` invoice
+created by Node 2. The four verification checks passed: payment hash, amount,
+currency, and payee identity. The sanitized result is archived at
+`docs/evidence/fiber-testnet/22-second-invoice-parsed.json`.
+
+This confirms invoice decoding and field extraction. It does not establish
+payment settlement by itself; sender-side `Success` and receiver-side `Paid`
+were verified separately in the second-payment test. The archived JSON was
+checked for payment-preimage, invoice-address, and signature fields before
+publication.

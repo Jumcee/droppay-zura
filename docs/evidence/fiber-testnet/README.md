@@ -54,3 +54,17 @@ The second independent payment test is documented in 14-second-payment-reconcili
 19. 19-cancellation-test-result.json: Cancellation RPC response, Cancelled.
 20. 20-cancellation-test-after.json: Independent receiver confirmation, Cancelled.
 21. 21-cancellation-test-reconciliation.md: Complete cancellation test record.
+
+## Invoice parsing test
+
+`22-second-invoice-parsed.json` records Node 1 successfully parsing the second
+invoice created by Node 2. The four checks passed:
+
+- Payment hash: `0xcd053ad7f35b299a72681716caef5d7981e707dbeb7c3e110851f2a3638a0db9`
+- Amount: 1 CKB (`100000000` shannons, `0x5f5e100`)
+- Currency: `Fibt`
+- Payee: Node 2 (`03bf817ed13e28ba7d553c3bfc8218dde2af573677b8001779cb2a8540592c89b3`)
+
+The archived result excludes the raw invoice address and signature.
+`parse_invoice` verifies the invoice contents can be decoded; it is not proof
+of settlement. Settlement is recorded separately in the second-payment evidence.

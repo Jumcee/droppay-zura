@@ -1,0 +1,28 @@
+{
+  "jsonrpc": "2.0",
+  "id": 58,
+  "result": {
+    "invoice": {
+      "currency": "Fibt",
+      "amount": "0x5f5e100",
+      "data": {
+        "timestamp": "0x1a27bf939b0",
+        "payment_hash": "0xcd053ad7f35b299a72681716caef5d7981e707dbeb7c3e110851f2a3638a0db9",
+        "attrs": [
+          {
+            "description": "DropPay second test payment"
+          },
+          {
+            "expiry_time": "0xe10"
+          },
+          {
+            "final_htlc_minimum_expiry_delta": "0x927c00"
+          },
+          {
+            "payee_public_key": "03bf817ed13e28ba7d553c3bfc8218dde2af573677b8001779cb2a8540592c89b3"
+          }
+        ]
+      }
+    }
+  }
+}
