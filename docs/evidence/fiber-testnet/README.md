@@ -96,3 +96,14 @@ idempotent fulfilment, download authorization, or production RPC security.
 
 These were read-only checks against previously created invoices. No new
 payment or invoice was created.
+
+## RPC failure handling
+
+- `27-live-unknown-invoice-rejected.json`: Node 2 returned JSON-RPC error
+  code `-32000` for a synthetic unknown payment hash. The verifier rejected
+  the lookup and returned a sanitized error.
+- `28-live-rpc-unreachable-rejected.json`: a request to an unreachable
+  local port was rejected with a safe connection error.
+
+Two automated tests now cover these failure paths using mocked RPC
+responses. They run as part of the Fiber verifier unit test suite.

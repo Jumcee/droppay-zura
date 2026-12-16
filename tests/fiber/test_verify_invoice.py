@@ -1,11 +1,19 @@
+import io
+import json
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+from urllib.error import URLError
 
 SCRIPT_DIR = Path(__file__).resolve().parents[2] / "scripts" / "fiber"
 sys.path.insert(0, str(SCRIPT_DIR))
 
-from verify_invoice import evaluate_invoice_result  # noqa: E402
+from verify_invoice import (  # noqa: E402
+    VerificationError,
+    evaluate_invoice_result,
+    get_invoice,
+)
 
 
 PAYMENT_HASH = "0x" + ("a" * 64)
@@ -90,6 +98,52 @@ class VerifyInvoiceTests(unittest.TestCase):
         self.assertNotIn("payment_preimage", rendered)
         self.assertNotIn("test-invoice-address", rendered)
         self.assertNotIn("test-signature", rendered)
+
+
+    @patch("verify_invoice.urlopen")
+    def test_unknown_invoice_rpc_error_is_sanitized(self, mock_urlopen):
+        rpc_error = {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "error": {
+                "code": -32000,
+                "message": "Invoice not found: private detail",
+            },
+        }
+        mock_urlopen.return_value = io.BytesIO(
+            json.dumps(rpc_error).encode("utf-8")
+        )
+
+        with self.assertRaises(VerificationError) as raised:
+            get_invoice(
+                "http://127.0.0.1:8237/",
+                "0x" + ("0" * 64),
+                2,
+            )
+
+        self.assertEqual(
+            str(raised.exception),
+            "Fiber get_invoice returned an RPC error (code -32000).",
+        )
+        self.assertNotIn("private detail", str(raised.exception))
+
+    @patch("verify_invoice.urlopen")
+    def test_unreachable_rpc_returns_safe_error(self, mock_urlopen):
+        mock_urlopen.side_effect = URLError("private connection detail")
+
+        with self.assertRaises(VerificationError) as raised:
+            get_invoice(
+                "http://127.0.0.1:1/",
+                PAYMENT_HASH,
+                2,
+            )
+
+        self.assertEqual(
+            str(raised.exception),
+            "Could not reach Fiber RPC. Check that Node 2 is running "
+            "and the RPC URL is correct.",
+        )
+        self.assertNotIn("private connection detail", str(raised.exception))
 
 
 if __name__ == "__main__":

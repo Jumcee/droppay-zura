@@ -301,3 +301,19 @@ Sanitized reports:
 
 These were read-only tests. No new invoice or payment was created.
 The eight offline regression tests were rerun after the live checks.
+
+## 2026-12-16: Fiber RPC failure handling verified
+
+Two additional live read-only failure checks passed.
+
+A synthetic unknown payment hash queried against Node 2 returned JSON-RPC
+error code `-32000`. The verifier rejected it and returned a sanitized
+error without exposing the raw RPC message.
+
+A request to an unreachable local RPC port was also rejected with a safe
+connection error. Neither test created an invoice or sent a payment.
+
+Added automated tests for both RPC error handling and network unavailability.
+Live reports:
+- `docs/evidence/fiber-testnet/27-live-unknown-invoice-rejected.json`
+- `docs/evidence/fiber-testnet/28-live-rpc-unreachable-rejected.json`
