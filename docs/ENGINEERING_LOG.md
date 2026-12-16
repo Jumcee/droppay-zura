@@ -262,3 +262,28 @@ payment settlement by itself; sender-side `Success` and receiver-side `Paid`
 were verified separately in the second-payment test. The archived JSON was
 checked for payment-preimage, invoice-address, and signature fields before
 publication.
+
+## 2026-12-16: Receiver-side invoice verifier tested against Node 2
+
+Added `scripts/fiber/verify_invoice.py` and
+`tests/fiber/test_verify_invoice.py`.
+
+Eight offline tests passed. The verifier was then run against the actual
+Node 2 RPC endpoint (`127.0.0.1:8237`) using the previously settled second
+1 CKB `Fibt` payment.
+
+All five live checks passed: receiver status was `Paid`; payment hash,
+amount, currency, and payee matched the expected values. A second live
+read-only test deliberately supplied an incorrect expected amount and was
+rejected, while the other four checks still matched.
+
+Sanitized reports are stored in
+`docs/evidence/fiber-testnet/23-receiver-verification-live.json` and
+`docs/evidence/fiber-testnet/24-live-verification-wrong-amount.json`.
+Neither report contains the raw invoice address, signature, or payment
+preimage.
+
+This verifies receiver-side invoice checking. It does not yet verify
+purchase-to-invoice database association, replay prevention, idempotent
+fulfilment, private download authorization, or secure production RPC
+connectivity. Those remain integration requirements.

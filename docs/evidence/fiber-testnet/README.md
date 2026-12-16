@@ -68,3 +68,19 @@ invoice created by Node 2. The four checks passed:
 The archived result excludes the raw invoice address and signature.
 `parse_invoice` verifies the invoice contents can be decoded; it is not proof
 of settlement. Settlement is recorded separately in the second-payment evidence.
+
+## Receiver-side verification harness
+
+- `23-receiver-verification-live.json`: Node 2 `get_invoice` was queried
+  using the existing second-payment hash. All five checks passed:
+  receiver status, payment hash, amount, currency, and payee.
+- `24-live-verification-wrong-amount.json`: the same real invoice was
+  checked with an intentionally incorrect expected amount. Verification
+  correctly returned a rejection while the other four checks matched.
+
+The verifier's eight offline unit tests also passed. These tests cover
+valid paid invoices, non-paid statuses, incorrect payment hashes, amounts,
+currencies, payees, and exclusion of sensitive fields from its report.
+
+The harness does not yet implement purchase database association,
+idempotent fulfilment, download authorization, or production RPC security.
