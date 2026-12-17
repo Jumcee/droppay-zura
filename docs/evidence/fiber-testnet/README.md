@@ -107,3 +107,26 @@ payment or invoice was created.
 
 Two automated tests now cover these failure paths using mocked RPC
 responses. They run as part of the Fiber verifier unit test suite.
+
+## Successful DropPay purchase and file delivery
+
+<!-- droppay-e2e-fiber-payment-2026-12-16 -->
+
+**Date:** 16 December 2026
+**Time:** 14:30 WAT (UTC+1).
+
+| Check | Recorded result |
+|---|---|
+| Network | CKB testnet / Fiber testnet |
+| Invoice amount | 1 CKB |
+| Currency | `Fibt` |
+| Sender payment status | `Success` |
+| Receiver invoice status | `Paid` |
+| Payment fee | 0.002001 CKB |
+| Payment hash | `0xfae0716bc6cb94efbf9ffd690561da487f5ae3ab553c045e4f0996892ffb181d` |
+| DropPay website | Confirmed payment |
+| Protected download | Exact uploaded file downloaded successfully |
+
+**Result:** Real Fiber testnet payment and buyer fulfilment both verified. The sender reported `Success`, the receiving node reported `Paid`, and the website confirmed payment before the buyer downloaded the uploaded file.
+
+This is testnet evidence, not a claim of mainnet use or production readiness. Full invoices, payment preimages, and private credentials are intentionally excluded.

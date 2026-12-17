@@ -317,3 +317,23 @@ Added automated tests for both RPC error handling and network unavailability.
 Live reports:
 - `docs/evidence/fiber-testnet/27-live-unknown-invoice-rejected.json`
 - `docs/evidence/fiber-testnet/28-live-rpc-unreachable-rejected.json`
+
+## End-to-end Fiber testnet purchase and fulfilment
+
+<!-- droppay-e2e-fiber-payment-2026-12-16 -->
+
+- **Test date:** 16 December 2026
+- **Test time:** 14:30 WAT (UTC+1).
+- **Network:** CKB testnet / Fiber testnet
+- **Invoice amount:** 1 CKB
+- **Currency:** `Fibt`
+- **Sender status:** `Success` (Node 1, `get_payment`)
+- **Receiver status:** `Paid` (Node 2, `get_invoice`)
+- **Payment fee:** 0.002001 CKB
+- **Payment hash:** `0xfae0716bc6cb94efbf9ffd690561da487f5ae3ab553c045e4f0996892ffb181d`
+- **Website confirmation:** The DropPay purchase page confirmed the payment.
+- **Download and fulfilment:** The buyer successfully downloaded the exact file uploaded by the creator. Confirmed by the user.
+
+**Outcome:** A real 1 CKB Fiber testnet payment was sent, independently confirmed by the receiving node, reflected by the DropPay website, and followed by successful delivery of the purchased file.
+
+**Evidence boundary:** This records one successful testnet purchase. It does not establish mainnet readiness or production deployment. No full invoice, payment preimage, RPC credentials, or private credentials are included in this record.
