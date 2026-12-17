@@ -1,0 +1,40 @@
+{
+  "verified": false,
+  "status": "Cancelled",
+  "payment_hash": "9e3ba6dd70d212815a918212fa0c6be14a3e31234e194d30cc436365b00623f7",
+  "amount_shannons": 100000000,
+  "currency": "Fibt",
+  "payee_public_key": "03bf817ed13e28ba7d553c3bfc8218dde2af573677b8001779cb2a8540592c89b3",
+  "checks": [
+    {
+      "check": "receiver_status_is_paid",
+      "passed": false,
+      "expected": "Paid",
+      "actual": "Cancelled"
+    },
+    {
+      "check": "payment_hash_matches",
+      "passed": true,
+      "expected": "9e3ba6dd70d212815a918212fa0c6be14a3e31234e194d30cc436365b00623f7",
+      "actual": "9e3ba6dd70d212815a918212fa0c6be14a3e31234e194d30cc436365b00623f7"
+    },
+    {
+      "check": "amount_matches",
+      "passed": true,
+      "expected_shannons": 100000000,
+      "actual_shannons": 100000000
+    },
+    {
+      "check": "currency_matches",
+      "passed": true,
+      "expected": "Fibt",
+      "actual": "Fibt"
+    },
+    {
+      "check": "payee_matches",
+      "passed": true,
+      "expected": "03bf817ed13e28ba7d553c3bfc8218dde2af573677b8001779cb2a8540592c89b3",
+      "actual": "03bf817ed13e28ba7d553c3bfc8218dde2af573677b8001779cb2a8540592c89b3"
+    }
+  ]
+}

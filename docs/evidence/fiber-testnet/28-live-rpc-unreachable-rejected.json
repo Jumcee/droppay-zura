@@ -1,0 +1,4 @@
+{
+  "verified": false,
+  "error": "Could not reach Fiber RPC. Check that Node 2 is running and the RPC URL is correct."
+}

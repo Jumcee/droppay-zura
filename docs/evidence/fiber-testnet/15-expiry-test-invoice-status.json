@@ -1,0 +1,29 @@
+{
+  "jsonrpc": "2.0",
+  "id": 52,
+  "result": {
+    "invoice": {
+      "currency": "Fibt",
+      "amount": "0x5f5e100",
+      "data": {
+        "timestamp": "0x1a27c094d57",
+        "payment_hash": "0x7d6d39d1d26ec6d60681baecfb0c225114e432e9ba9198a8f3928777c0018cb9",
+        "attrs": [
+          {
+            "description": "DropPay expiry test - do not pay"
+          },
+          {
+            "expiry_time": "0x3c"
+          },
+          {
+            "final_htlc_minimum_expiry_delta": "0x927c00"
+          },
+          {
+            "payee_public_key": "03bf817ed13e28ba7d553c3bfc8218dde2af573677b8001779cb2a8540592c89b3"
+          }
+        ]
+      }
+    },
+    "status": "Expired"
+  }
+}
