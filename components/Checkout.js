@@ -52,37 +52,50 @@ export default function Checkout({ id }) {
   const left = Math.max(0, Math.floor((data.expiresAt - now) / 1000));
   const simulated = data.invoice?.startsWith('SIMULATED');
   const command = `fnn-cli payment send_payment --invoice ${data.invoice}`;
+  const dead = ['FAILED', 'EXPIRED'].includes(data.status);
+  const step = data.canDownload ? 2 : data.status === 'PROCESSING' ? 1 : data.status === 'AWAITING_PAYMENT' ? 1 : 0;
+  const heading = data.canDownload ? 'Payment received. Your file is ready.'
+    : data.status === 'PROCESSING' ? 'We can see your payment'
+    : data.status === 'EXPIRED' ? 'This invoice expired'
+    : data.status === 'FAILED' ? 'This payment did not go through'
+    : data.status === 'AWAITING_PAYMENT' ? `Pay ${data.amount} ${data.asset}` : LABELS[data.status];
+  const copyLink = () => {
+    const key = new URLSearchParams(window.location.hash.slice(1)).get('key');
+    if (key) copy(window.location.href, 'Purchase link'); else setCopied('Use the link you saved when you bought this.');
+  };
 
   return (
-    <div className="stack" style={{ maxWidth: 640 }}>
+    <div className="stack narrow" style={{ maxWidth: 520 }}>
       {simulated && <p className="notice"><b>SIMULATED PAYMENT.</b> This invoice comes from a test stand-in. No Fiber transaction will happen.</p>}
-      <h1>{data.title}</h1>
-      <p className="price">{data.amount} {data.asset}</p>
-      <p role="status" className={`notice ${data.canDownload ? 'ok' : ''}`}><b>{LABELS[data.status]}</b>{data.detail ? `. ${data.detail}` : ''}</p>
-      {(data.nodeError || problem) && <p className="error" role="alert">{problem || 'The payment node is unavailable right now. If you have paid, do not pay again. This page keeps checking.'}</p>}
+      <div><h1>{heading}</h1><p className="muted">{data.title}, {data.amount} {data.asset}</p></div>
+      {!dead && <ol className="progress">{['Invoice', 'Pay', 'Download'].map((name, i) =>
+        <li key={name} className={i < step || (data.canDownload && i === 2) ? 'done' : i === step ? 'now' : ''}>{name}</li>)}</ol>}
+      <span className="hint" role="status">{LABELS[data.status]}</span>
+      {(data.nodeError || problem) && <p className="notice bad" role="alert">{problem || 'We cannot reach the payment node right now. If you already paid, do not pay again. This page keeps checking.'}</p>}
 
-      {data.status === 'AWAITING_PAYMENT' && <div className="card stack">
-        <p>Pay this invoice from your Fiber wallet or node. This page updates by itself.</p>
+      {data.status === 'AWAITING_PAYMENT' && <div className="panel stack">
+        <p>Scan the code or copy the invoice into your Fiber wallet. This page updates by itself.</p>
         {qr && <img className="qr" src={qr} alt="QR code of the Fiber invoice" />}
         <div className="code">{data.invoice}</div>
-        <div className="row" style={{ justifyContent: 'flex-start' }}>
-          <button onClick={() => copy(data.invoice, 'Invoice')}>Copy invoice</button>
-          <button className="secondary" onClick={() => copy(command, 'Command')}>Copy fnn-cli command</button>
-          <span role="status">{copied}</span>
-        </div>
-        <p className="muted">Expires in {Math.floor(left / 60)}m {String(left % 60).padStart(2, '0')}s. Pay only once.</p>
+        <button className="wide" onClick={() => copy(data.invoice, 'Invoice')}>Copy invoice</button>
+        <details><summary>Paying from your own node?</summary>
+          <p className="hint">Run this on the sending node. Check the options against your version of fnn-cli.</p>
+          <div className="code">{command}</div>
+          <p><button className="quiet" onClick={() => copy(command, 'Command')}>Copy command</button></p>
+        </details>
+        <p className="notice">Expires in <b>{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</b>. Pay only once.</p>
       </div>}
 
-      {data.canDownload && <p><a className="button" href={`/api/purchases/${id}/download`}>Download your file</a></p>}
-      {['FAILED', 'EXPIRED'].includes(data.status) && <p>Download unavailable. Go back to the product and start a new purchase.</p>}
+      {data.status === 'PROCESSING' && <p className="notice">Waiting for it to settle. Keep this page open and do not pay again.</p>}
+      {data.canDownload && <a className="button wide" href={`/api/purchases/${id}/download`}>Download your file</a>}
+      {dead && <div className="notice bad">{data.detail ? `${data.detail}. ` : ''}Nothing can be downloaded from this invoice. If money left your wallet, contact the creator before paying again.</div>}
+      {dead && <a className="button wide" href="/">Find the product again</a>}
 
-      <div className="card stack">
-        <p className="muted">To return on another device, save your private purchase link. Anyone with it can download the file.</p>
-        <p><button className="secondary" onClick={() => {
-          const key = new URLSearchParams(window.location.hash.slice(1)).get('key');
-          if (key) copy(window.location.href, 'Purchase link'); else setCopied('Use the link you saved when you bought this.');
-        }}>Copy purchase link</button> <span role="status">{data.status !== 'AWAITING_PAYMENT' && copied}</span></p>
-      </div>
+      {!dead && <div className="panel stack">
+        <p className="hint"><b>Save your purchase link</b> to get back here on another device. Keep it private, because anyone with it can download the file.</p>
+        <button className="secondary" onClick={copyLink}>Copy purchase link</button>
+      </div>}
+      <p className="hint" role="status">{copied}</p>
     </div>
   );
 }

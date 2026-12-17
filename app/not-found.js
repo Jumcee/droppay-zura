@@ -1,4 +1,4 @@
 import Link from 'next/link';
 export default function NotFound() {
-  return <><h1>Not found</h1><p>This product or page does not exist, or is no longer published.</p><p><Link href="/">Go home</Link></p></>;
+  return <div className="narrow"><h1>We could not find that</h1><p>The product may have been hidden by its creator, or the link has a typo.</p><p><Link className="button" href="/">Browse resources</Link></p></div>;
 }

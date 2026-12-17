@@ -1,12 +1,12 @@
 import Link from 'next/link';
+import Cover from './Cover';
 
 export default function ProductCard({ product }) {
   return (
-    <Link className="card product" href={`/product/${product.id}`}>
-      {product.cover ? <img className="cover" src={product.cover} alt="" /> : <div className="cover" />}
+    <Link className="product" href={`/product/${product.id}`}>
+      <Cover product={product} />
       <h3>{product.title}</h3>
-      <p className="muted">{product.description.slice(0, 90)}{product.description.length > 90 ? '…' : ''}</p>
-      <p className="price">{product.price} {product.asset}</p>
+      <p className="meta"><span className="price">{product.price} {product.asset}</span><span>{product.kind}, {product.size}</span></p>
     </Link>
   );
 }

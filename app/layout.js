@@ -15,7 +15,7 @@ export default async function Layout({ children }) {
         <nav>
           <Link href="/purchases">My purchases</Link>
           {user ? <><Link href="/dashboard">Dashboard</Link><Logout /></>
-            : <><Link href="/login">Log in</Link><Link className="button" href="/register">Start selling</Link></>}
+            : <><Link href="/login">Log in</Link><Link className="button" href="/register">Open a store</Link></>}
         </nav>
       </header>
       <main>{children}</main>
