@@ -1,8 +1,8 @@
 # DropPay: Project Research and Engineering Report
 
-**Prepared:** 19 December 2026  
-**Project:** DropPay  
-**Repository:** https://github.com/Jumcee/droppay  
+**Prepared:** 19 December 2026
+**Project:** DropPay
+**Repository:** https://github.com/Jumcee/droppay
 **Current demonstration network:** CKB testnet / Fiber testnet
 
 ## 1. Project summary
