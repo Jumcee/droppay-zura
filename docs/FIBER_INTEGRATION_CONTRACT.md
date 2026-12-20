@@ -369,19 +369,4 @@ Before deployment, both developers must agree where the receiving Fiber node wil
 
 The test results in docs/evidence/fiber-testnet/ were produced using the team's actual Fiber 0.10.1 testnet nodes. The live node behaviour and saved RPC outputs are the implementation baseline.
 
-## 16. Agreement checklist
 
-Before backend integration is considered ready, both developers must agree on:
-
-- [ ] Node 2 as the first demo creator's receiving node.
-- [ ] Where the backend runs and how it reaches Node 2 securely.
-- [ ] Native CKB testnet as the first supported asset.
-- [ ] Invoice creation request and response mapping.
-- [ ] Receiver-side get_invoice verification.
-- [ ] Purchase and payment state mapping.
-- [ ] Database uniqueness and atomic fulfilment rules.
-- [ ] Error handling and retry behaviour.
-- [ ] Download authorisation conditions.
-- [ ] The API request/response contract.
-
-This document is a proposed integration contract for team review. Any change must be agreed by both developers and recorded in the engineering log.
