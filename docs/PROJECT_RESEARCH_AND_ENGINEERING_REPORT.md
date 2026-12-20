@@ -119,30 +119,3 @@ These are application safeguards, not a claim that the system has undergone an i
 A transaction fee on completed sales is a possible business model because revenue would be linked to successful creator sales. The MVP does not yet implement automatic creator payouts or a platform commission, so no fee rate or revenue forecast should be presented as current product behaviour.
 
 Before setting a rate, the team needs to test creator willingness to pay, typical product prices, sales frequency, payment costs and the operational cost of maintaining the receiving infrastructure. The first commercial milestone should be a small creator pilot with clearly disclosed settlement arrangements.
-
-## 11. Team contributions
-
-- **Jumcee:** Fiber node setup, CKB/Fiber testnet payments, receiving-node verification work, payment integration checks, regression review and evidence documentation.
-- **Dianga Michael:** Full-stack application development, storefront and dashboard experience, checkout interface and application integration.
-- **Joint work:** Product scope, integration decisions, end-to-end verification and preparation of the hackathon demonstration.
-
-## 12. Next engineering steps
-
-1. PR #1, restoring Fiber receiver validation and regression coverage, was merged into the new repository's main branch on December 19, 2026. The validation fix is included in the current main history.
-2. Verify the public hosted interface and record the exact URL. Ensure the hosting environment persists both the database and uploaded files.
-3. Record a short demo that clearly distinguishes the public interface from the local Fiber testnet payment demonstration, and shows the receiving-node confirmation and resulting download.
-4. Run a small pilot with target creators and document actual onboarding, sales, repeat usage and feedback.
-5. Design and test creator settlement and payout accounting before presenting DropPay as a multi-creator payment marketplace.
-6. Add production monitoring, backup and restore tests, operational alerts and an independent security review before handling real funds.
-
-## 13. Submission evidence checklist
-
-Before final submission, add or verify:
-
-- Public hosted demo URL: **to be added after deployment is verified**.
-- Demo video URL: **to be added after the final recording is reviewed**.
-- GitHub repository: https://github.com/Jumcee/droppay
-- Fiber testnet evidence: `docs/evidence/fiber-testnet/`.
-- Engineering history: `docs/ENGINEERING_LOG.md`.
-
-Do not mark a deployment or video item complete until the team has opened and checked the actual link.
