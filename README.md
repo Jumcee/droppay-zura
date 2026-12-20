@@ -53,8 +53,8 @@ The live testnet walkthrough and automated test suite demonstrate different thin
 ### Configure the application
 
 ```bash
-git clone https://github.com/Jumcee/droppay.git
-cd droppay
+git clone https://github.com/Jumcee/droppay-zura.git
+cd droppay-zura
 npm ci
 cp .env.example .env.local
 ```
